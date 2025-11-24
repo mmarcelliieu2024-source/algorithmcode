@@ -1,0 +1,2 @@
+Alice,alice@test.com,123456
+Bob,bob@test.com,password
