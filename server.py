@@ -53,10 +53,7 @@ def shortest_path(graph, start, end):
 
 # ---- Helper: try to match free-text meal to known meals ----
 def match_meal(user_text):
-    """
-    Kullanıcının yazdığı serbest metinden,
-    bilinen yemek adlarına basitçe eşleşme bulur.
-    """
+   
     if not user_text:
         return None
 
@@ -76,20 +73,20 @@ def match_meal(user_text):
 
 # ---- Flask routes ----
 
-# index.html'i ana sayfada göster (Sign In / Sign Up sayfası)
+# show index.html on main page (Sign In / Sign Up sayfası)
 @app.route("/", methods=["GET"])
 def home():
     return send_from_directory(".", "index.html")
 
 
-# Sign Up: users.txt dosyasına yeni kullanıcı ekler
+# Sign Up: users.txt add new user
 @app.route("/signup", methods=["POST"])
 def signup():
     name = request.form.get("name")
     email = request.form.get("email")
     password = request.form.get("password")
 
-    # Basit dosya formatı: name,email,password
+    # basic file format: name,email,password
     with open("users.txt", "a", encoding="utf-8") as f:
         f.write(f"{name},{email},{password}\n")
 
@@ -109,8 +106,8 @@ def signup():
     """
 
 
-# Sign In: users.txt dosyasından email+password kontrol eder
-# Başarılı olursa: 3 favourite meal soran şık sayfaya geçirir
+# Sign In: in users.txt folder email+password check
+# if validated: ask for 3 favourite meal 
 @app.route("/signin", methods=["POST"])
 def signin():
     email = request.form.get("email")
@@ -152,7 +149,7 @@ def signin():
         </html>
         """
 
-    # Login başarılı -> 3 favourite meal formu göster (şık tasarımla)
+    # if Loginsuccesful ->show  3 favourite meal form
     return f"""
     <!DOCTYPE html>
     <html lang="en">
@@ -333,7 +330,7 @@ def signin():
     """
 
 
-# Meal plan oluşturma (şık tasarımla)
+# Meal plan generation 
 @app.route("/meal-plan", methods=["POST"])
 def meal_plan():
     user_name = request.form.get("user_name", "User")
@@ -343,10 +340,10 @@ def meal_plan():
 
     raw_meals = [m1, m2, m3]
 
-    # Kullanıcı metnini bilinen meal isimlerine eşle
+    #match username and predefined meals
     matched_meals = [match_meal(m) for m in raw_meals]
 
-    # Eşleşmeyen bir meal varsa uyarı ver
+    # if no match show warning
     if any(m is None for m in matched_meals):
         return """
         <!DOCTYPE html>
@@ -363,9 +360,9 @@ def meal_plan():
         </html>
         """
 
-    chosen_meals = matched_meals  # bunlar canonical (lowercase) isimler
+    chosen_meals = matched_meals 
 
-    # --- En iyi sıralamayı bul (graph'a göre toplam geçiş maliyeti en az olan) ---
+ 
     best_order = None
     best_cost = float("inf")
     best_full_path = None
@@ -381,19 +378,18 @@ def meal_plan():
                 ok = False
                 break
             total_cost += cost
-            full_path += seg_path[1:]  # ilk node'u tekrar etmeyelim
-
+            full_path += seg_path[1:] 
         if ok and total_cost < best_cost:
             best_cost = total_cost
             best_order = perm
             best_full_path = full_path
 
-    # Eğer graph içinde uygun yol yoksa, direkt seçilen sırayı kullan
+
     if best_full_path is None:
         best_full_path = chosen_meals
         best_order = tuple(chosen_meals)
 
-    # --- Ingredients listesini hazırla ---
+    # generate ingredient list
     unique_meals = []
     for m in best_full_path:
         if m not in unique_meals:
@@ -408,7 +404,7 @@ def meal_plan():
             ingredients_html += f"<li>{ing}</li>"
         ingredients_html += "</ul></div>"
 
-    # --- Meal plan: her meal için bir gün ve timestamp verelim ---
+    # give day and timestamp for each meal
     start_date = datetime.now()
     plan_rows = ""
     for i, meal in enumerate(best_full_path):
@@ -424,7 +420,7 @@ def meal_plan():
             </tr>
         """
 
-    # Raw favourite meals'i chip olarak göstermek için:
+    # Raw favourite meals shown as chips:
     fav1, fav2, fav3 = raw_meals
 
     return f"""

@@ -1,6 +1,6 @@
 # Smart Meal Planner
 
-This is a simple local web app built with **Python + Flask**.
+A simple local meal planner web app built with **Python + Flask**.
 
 It allows you to:
 - Sign up (data stored locally in `users.txt`)
@@ -15,53 +15,48 @@ http://127.0.0.1:5000
 
 ---
 
-## 🍽️ About the App
+## 🍏 Easy Launch on macOS (No Terminal Needed)
 
-This project lets users enter their favourite meals using free text.  
-The system recognises meals, extracts ingredients, and generates an efficient meal plan that:
+This repository includes **SmartMealPlanner.app**, a double–click macOS launcher.
 
-✔ Uses ingredients before they expire  
-✔ Minimises preparation time  
-✔ Balances nutrition goals  
+### 🚀 How to Run
+1. Download the project ZIP
+2. Extract it
+3. Open the folder (e.g. `smart-meal-planner`)
+4. **Double–click `SmartMealPlanner.app`**
+
+### 🛡 macOS security warning (first time only)
+If you see the message:
+
+> *“App cannot be opened because it is from an unidentified developer.”*
+
+Do this:
+1. Right–click the app
+2. Click **Open**
+3. Then click **Open** again in the popup
+
+After this, it will open normally with a double click next time.  
+_No Terminal commands, no chmod needed._
+
+---
+
+## 🪟 Windows Launch (Optional)
+
+Windows users can run the app using:
+
+start_windows.bat
+
+
+Python must be installed and available in PATH.
 
 ---
 
 ## 📌 Requirements
 
-- Python 3 installed on your computer  
+- Python 3 must be installed  
   Download here: https://www.python.org
 
 📌 No database or internet connection required — everything is stored locally.
-
----
-
-## 🖥️ How to Run on macOS (No Terminal Commands)
-
-1. Download this repository as ZIP  
-   Click the green **Code** button → **Download ZIP**
-2. Extract the ZIP file
-3. Open the folder (e.g. `smart-meal-planner`)
-4. Double–click on:
-
-start_mac.command
-
-
-If macOS blocks the app, go to:  
-**System Settings → Privacy & Security**  
-and click **Allow Anyway** for `start_mac.command`.
-
----
-
-## 🪟 How to Run on Windows (Optional)
-
-1. Download this repository as ZIP and extract it.
-2. Open the extracted folder.
-3. Double–click on:
-
-start_windows.bat
-
-
-> Python must be installed and available in PATH.
 
 ---
 
@@ -69,14 +64,15 @@ start_windows.bat
 
 | File | Description |
 |------|-------------|
+| `SmartMealPlanner.app` | One–click macOS launcher |
 | `server.py` | Flask backend, meal logic, ingredient extraction |
 | `index.html` | Sign In / Sign Up webpage |
-| `start_mac.command` | One–click startup for macOS |
-| `start_windows.bat` | One–click startup for Windows |
-| `users.txt` | Created automatically (test users may be included) |
+| `start_mac.command` | (Legacy) macOS launcher script |
+| `start_windows.bat` | Windows launcher script |
+| `users.txt` | Created automatically (may contain sample data) |
 
-> ℹ️ `users.txt` may contain sample test data for demonstration.  
-> New users will be appended automatically during Sign Up.
+> ℹ️ `users.txt` may contain test accounts.  
+> New users are appended automatically during Sign Up.
 
 ---
 
@@ -84,23 +80,22 @@ start_windows.bat
 
 This project was developed as a learning exercise for:
 - Local data storage
-- Python + Flask
-- Basic UI/UX
-- Route handling and form processing
-- Simple optimisation logic
+- Python + Flask web development
+- Basic UI/UX & HTML form handling
+- Optimisation logic using graphs (meal transitions)
 
-It is not intended for production use.
+_Not intended for production use._
 
 ---
 
 ## 💡 Future Improvements
 
-- Password hashing instead of plain text
-- Editable ingredient data
-- User-specific expiry date system
-- Nutrition-based weighting
+- Password hashing instead of plain text storage
+- Custom ingredient editing
+- Expiry–date tracking
+- Nutrition-based optimisation
 
 ---
 
-### 🚀 Enjoy building your meal plan!
+### 🍽️ Enjoy planning your meals!  
 Made with ❤️ using Python & Flask
